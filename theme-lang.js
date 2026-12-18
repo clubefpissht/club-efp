@@ -482,7 +482,7 @@
       "index.ctaMore": "اعرف أكثر",
 
       "apropos.eyebrow": "نادٍ جامعي · علم النفس",
-      "apropos.titleHtml": "إمبرانت دي<br><em>فوتور بسيكولوغ</em>",
+      "apropos.titleHtml": "نادي<br><em>علم النفس</em>",
       "apropos.sub": "فضاء للتعلّم والتبادل والتطور الأكاديمي والمهني مخصص لطلبة علم النفس.",
       "apropos.badge": "مجتمع طلابي نشيط",
       "apropos.quiTitleHtml": "من <span>نحن؟</span>",
