@@ -53,22 +53,21 @@
     .no-res { padding: 12px 14px; font-size: 13px; color: var(--muted); text-align: center; }
 
     /* HERO */
-    .hero { min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 2rem 60px; position: relative; overflow: hidden; border-bottom: 1px solid var(--border2); }
+    .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 2rem 56px; position: relative; overflow: hidden; border-bottom: 1px solid var(--border2); }
     .hero-glow { position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 700px; height: 500px; background: radial-gradient(ellipse at center, rgba(200,0,10,0.1) 0%, transparent 65%); pointer-events: none; }
     .hero-line { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, var(--r), transparent); opacity: .3; }
-    .hero > * { position: relative; z-index: 1; }
-    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--r-light); margin-bottom: 20px; }
+    /* le halo et la ligne restent en position absolue (sinon ils poussent le logo vers le bas) */
+    .hero > *:not(.hero-glow):not(.hero-line) { position: relative; z-index: 1; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--r-light); margin-bottom: 16px; }
     .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 68px); font-weight: 600; line-height: 1.12; color: #fff; margin-bottom: 12px; }
     .hero h1 em { color: var(--r-light); font-style: italic; }
-    .hero-ar { font-size: 18px; color: rgba(240,237,232,0.28); margin-bottom: 22px; direction: rtl; }
-    .hero-sub { font-size: 16px; color: var(--muted); max-width: 540px; margin: 0 auto 36px; line-height: 1.8; }
+    .hero-ar { font-size: 18px; color: rgba(240,237,232,0.28); margin-bottom: 16px; direction: rtl; }
+    .hero-sub { font-size: 16px; color: var(--muted); max-width: 540px; margin: 0 auto 28px; line-height: 1.8; }
     .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--r); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 24px; border-radius: 9px; transition: all .2s; }
     .btn-primary:hover { background: var(--r-dark); transform: translateY(-1px); }
     .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px 24px; border-radius: 9px; border: 1px solid var(--border2); transition: all .2s; }
     .btn-outline:hover { border-color: var(--border); background: rgba(255,255,255,0.04); }
-    .hero-scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted2); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, var(--r), transparent); }
 
     /* STATS */
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--border2); border-top: 1px solid var(--border2); border-bottom: 1px solid var(--border2); }
@@ -147,7 +146,7 @@
 <section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-line"></div>
-  <img src="logo.png" alt="Logo Club EFP" style="width:220px;height:auto;display:block;margin:0 auto 24px"><p class="eyebrow">Club universitaire · Psychologie</p>
+  <img src="logo.png" alt="Logo Club EFP" style="width:170px;height:auto;display:block;margin:0 auto 18px"><p class="eyebrow">Club universitaire · Psychologie</p>
   <h1>Bienvenue au<br><em>Club EFP</em></h1>
   <p class="hero-ar">نادي علم النفس — إبن شرف</p>
   <p class="hero-sub">Empreinte des Futurs Psychologues — un espace d'apprentissage, d'échange et de développement pour les étudiants en psychologie.</p>
@@ -155,17 +154,13 @@
     <a href="a-propos.html" class="btn-primary"><i class="ti ti-arrow-right" aria-hidden="true"></i> Découvrir le club</a>
     <a href="bibliotheque.html" class="btn-outline"><i class="ti ti-books" aria-hidden="true"></i> Bibliothèque</a>
   </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    Défiler
-  </div>
 </section>
 
 <div class="stats">
-  <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Spécialités</div></div>
-  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Ressources</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Spécialités</div></div>
+  <div class="stat"><div class="stat-num" id="stRes">—</div><div class="stat-label">Ressources</div></div>
+  <div class="stat"><div class="stat-num" id="stStages">—</div><div class="stat-label">Lieux de stage</div></div>
   <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratuit</div></div>
-  <div class="stat"><div class="stat-num">1</div><div class="stat-label">Communauté</div></div>
 </div>
 
 <section class="section">
@@ -243,6 +238,7 @@
   <p class="footer-copy">© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés</p>
 </footer>
 
+<script src="ressources.js"></script>
 <script>
   const pages = [
     { t: "Accueil", s: "Page principale", url: "index.html", k: ["accueil", "home"] },
@@ -266,6 +262,55 @@
     box.style.display = 'block';
   });
   document.addEventListener('click', e => { if (!e.target.closest('.srch-wrap')) box.style.display = 'none'; });
+
+  // ── Barre de chiffres ──────────────────────────────────────────
+  //  Ressources    → nombre d'entrées de ressources.js
+  //  Lieux de stage → nombre de lignes du Google Sheets (mis à jour tout seul)
+  const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vShif6u2AUpqZAXZnPLbQkoq0H1dw8-QTA2nsJXv_o6YjEDngGbvR6kvAoJq9E7wGBUKBJW7NPeJuaB/pub?gid=0&single=true&output=csv";
+  function parseCSVRows(text) {
+  text = String(text || '').replace(/^\uFEFF/, '');
+  const firstLine = text.split(/\r?\n/)[0] || '';
+  const delim = (firstLine.split(';').length > firstLine.split(',').length) ? ';' : ',';
+  const rows = []; let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+      else cur += c;
+    } else if (c === '"') inQ = true;
+    else if (c === delim) { row.push(cur.trim()); cur = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur.trim()); cur = '';
+      if (row.some(x => x !== '')) rows.push(row);
+      row = [];
+    } else cur += c;
+  }
+  row.push(cur.trim());
+  if (row.some(x => x !== '')) rows.push(row);
+  return rows;
+}
+  function setStat(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+  setStat('stRes', (typeof RESSOURCES !== 'undefined' && Array.isArray(RESSOURCES)) ? RESSOURCES.length : '—');
+
+  async function updateStagesStat() {
+    const url = SHEETS_CSV_URL + '&t=' + Date.now();
+    const sources = [url, 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url), 'https://corsproxy.io/?' + encodeURIComponent(url)];
+    for (const u of sources) {
+      try {
+        const res = await fetch(u, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const txt = await res.text();
+        if (/^\s*<(!doctype|html)/i.test(txt)) continue;
+        const rows = parseCSVRows(txt);
+        setStat('stStages', rows.slice(1).filter(r => (r[0] || '').trim()).length);
+        return;
+      } catch (e) { /* essaie la source suivante */ }
+    }
+  }
+  updateStagesStat();
+  setInterval(() => { if (!document.hidden) updateStagesStat(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateStagesStat(); });
 </script>
 </body>
 </html>
