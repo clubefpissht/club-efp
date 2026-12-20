@@ -180,36 +180,3 @@ const RESSOURCES = [
 
 ];
 
-// ─────────────────────────────────────────
-//  TER — TRAVAUX D'ÉTUDES ET DE RECHERCHE
-//  Ajoute ici les TER rédigés par les étudiants
-// ─────────────────────────────────────────
-const TER = [
-
-  // ── EXEMPLE — remplace par les vrais TER ──
-  {
-    titre: "L'impact du stress scolaire sur les performances cognitives",
-    auteur: "Ben Ali, Sara",
-    annee: "2024",
-    specialite: "Psychologie cognitive",
-    resume: "Étude de l'effet du stress d'examen sur la mémoire de travail chez les étudiants universitaires.",
-    fichier: ""   // mets le nom du fichier PDF ici ex: "ter_benali_2024.pdf"
-  },
-  {
-    titre: "Troubles anxieux chez l'adolescent : approche clinique",
-    auteur: "Trabelsi, Mohamed",
-    annee: "2024",
-    specialite: "Psychologie clinique",
-    resume: "Analyse des manifestations anxieuses chez les adolescents tunisiens en milieu scolaire.",
-    fichier: ""
-  },
-  {
-    titre: "Le burnout chez les enseignants du primaire",
-    auteur: "Hamdi, Leila",
-    annee: "2023",
-    specialite: "Psychologie du travail",
-    resume: "Étude du syndrome d'épuisement professionnel chez les enseignants du secteur public.",
-    fichier: ""
-  }
-
-];
