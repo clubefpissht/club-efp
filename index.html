@@ -133,14 +133,21 @@
     .theme-btn:hover { border-color: var(--r); color: var(--accent); }
     html[dir="rtl"] .eyebrow, html[dir="rtl"] .sec-label { letter-spacing: .03em; }
     body { transition: background .25s, color .25s; }
-    /* Ton logo reste inchangé : en thème clair (texte blanc) il est posé sur un fond sombre arrondi */
-    [data-theme="light"] .logo .logo-img { box-sizing: content-box; background: #0D0D0D; border-radius: 10px; padding: 2px 7px; }
-    [data-theme="light"] .hero > .logo-img { box-sizing: content-box; background: #0D0D0D; border-radius: 24px; padding: 14px 24px; }
+    /* Thème clair : le logo (texte blanc) est recoloré à l'affichage par un filtre (blanc → gris foncé, rouge conservé).
+       Le fichier logo.png n'est pas modifié et il n'y a plus de fond noir. */
+    [data-theme="light"] .logo-img { filter: url(#efp-logo-light); }
     @media (max-width: 1100px) { .srch-wrap { display: none; } }
     @media (max-width: 900px) { nav { padding: 0 1rem; } .nav-links { overflow-x: auto; justify-content: flex-start; } .dropdown-menu { display: none !important; } }
   </style>
 </head>
 <body>
+<!-- Filtre de couleur du logo en thème clair : blanc → gris foncé, rouge conservé (logo.png n'est pas modifié) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="efp-logo-light" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 -0.45 -0.45 0 0   0 0.05 0.05 0 0   0 0.05 0.05 0 0   0 0 0 1 0"/>
+  </filter>
+</svg>
+
 
 <nav>
   <a href="index.html" class="logo"><img class="logo-img" src="logo.png" alt="Logo Club EFP" style="height:44px;width:auto;display:block">Club EFP</a>
