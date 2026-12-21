@@ -34,6 +34,7 @@
       --text-strong: #ffffff; --text-soft: rgba(240,237,232,0.82);
       --surface-1: rgba(255,255,255,0.05); --hairline: rgba(255,255,255,0.04);
       --nav-bg: rgba(22,22,22,0.96); --shadow: rgba(0,0,0,0.5); --shadow2: rgba(0,0,0,0.6);
+      --blue-ink: #7eb3ff; --warn: #f5b942;
     }
     :root[data-theme="light"] {
       --bg: #FAF9F6; --bg2: #FFFFFF; --bg3: #F1EFEA;
@@ -42,6 +43,7 @@
       --text-strong: #141210; --text-soft: rgba(32,29,27,0.82);
       --surface-1: rgba(20,18,16,0.04); --hairline: rgba(20,18,16,0.07);
       --nav-bg: rgba(255,255,255,0.92); --shadow: rgba(20,18,16,0.08); --shadow2: rgba(20,18,16,0.1);
+      --blue-ink: #1a56c4; --warn: #9a5b00;
     }
     html { scroll-behavior: smooth; }
     body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
@@ -91,24 +93,51 @@
     .sidebar a i { font-size: 16px; }
     .count-badge { background: rgba(200,0,10,0.12); border-radius: 100px; padding: 1px 8px; font-size: 11px; color: var(--r-light); }
 
-    .main { padding: 2.5rem 2.5rem; }
+    .main { padding: 2.5rem 2.5rem; min-width: 0; }
+
+    /* Bandeau Google Drive */
+    .drive-banner { background: rgba(66,133,244,0.07); border: 1px solid rgba(66,133,244,0.2); border-radius: 12px; padding: .9rem 1.2rem; display: flex; align-items: center; gap: 14px; margin-bottom: 2.25rem; flex-wrap: wrap; }
+    .drive-banner-icon { width: 34px; height: 34px; border-radius: 9px; background: rgba(66,133,244,0.12); border: 1px solid rgba(66,133,244,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .drive-banner-icon i { color: var(--blue-ink); font-size: 18px; }
+    .drive-banner-text { flex: 1; min-width: 200px; }
+    .drive-banner-text strong { display: block; font-size: 13.5px; color: var(--text-strong); margin-bottom: 2px; }
+    .drive-banner-text > span { font-size: 12px; color: var(--muted); display: block; }
+    .sync-status { display: block; margin-top: 4px; font-size: 11.5px; color: var(--muted2); }
+    .sync-status.warn { color: var(--warn); }
+    .drive-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(66,133,244,0.12); border: 1px solid rgba(66,133,244,0.3); border-radius: 8px; padding: 7px 14px; font-size: 12.5px; color: var(--blue-ink); text-decoration: none; transition: all .2s; white-space: nowrap; font-family: 'Cairo', sans-serif; cursor: pointer; }
+    .drive-btn:hover { background: rgba(66,133,244,0.2); color: var(--text-strong); }
+    .drive-btn.is-loading i { animation: spin .8s linear infinite; }
+
+    .loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 2rem; gap: 16px; }
+    .spinner { width: 36px; height: 36px; border: 3px solid var(--border2); border-top-color: var(--r-light); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state p { font-size: 14px; color: var(--muted); }
+    .error-state { background: rgba(200,0,10,0.05); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; text-align: center; }
+    .error-state i.big { font-size: 32px; color: var(--r-light); display: block; margin-bottom: 10px; }
+    .error-state h3 { font-size: 16px; font-weight: 600; color: var(--text-strong); margin-bottom: 8px; }
+    .error-state p { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; overflow-wrap: anywhere; }
+    .btn-retry { display: inline-flex; align-items: center; gap: 6px; background: var(--r); color: #fff; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 600; padding: 9px 18px; border-radius: 8px; border: none; cursor: pointer; transition: all .2s; }
+    .btn-retry:hover { background: var(--r-dark); }
+
     .spec-section { margin-bottom: 4rem; scroll-margin-top: 80px; }
     .spec-header { display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border2); }
-    .spec-icon { width: 44px; height: 44px; border-radius: 11px; background: rgba(200,0,10,0.1); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    .spec-icon { width: 44px; height: 44px; border-radius: 11px; background: rgba(200,0,10,0.1); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .spec-icon i { color: var(--r-light); font-size: 22px; }
     .spec-header h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: var(--text-strong); }
     .spec-header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
-    .spec-header .spec-count { margin-left: auto; font-size: 12px; color: var(--muted2); }
+    .spec-header .spec-count { margin-inline-start: auto; font-size: 12px; color: var(--muted2); white-space: nowrap; }
 
     .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-    .book-card { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 1.15rem; transition: all .25s; display: flex; flex-direction: column; }
+    .book-card { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 1.15rem; transition: all .25s; display: flex; flex-direction: column; min-width: 0; }
     .book-card:hover { border-color: var(--border); background: rgba(200,0,10,0.04); transform: translateY(-2px); }
-    .book-tag { display: inline-block; background: rgba(200,0,10,0.08); border: 1px solid var(--border); border-radius: 100px; padding: 3px 10px; font-size: 11px; color: var(--r-light); margin-bottom: 10px; }
-    .book-title { font-size: 13.5px; font-weight: 600; color: var(--text-strong); margin-bottom: 5px; line-height: 1.4; flex: 1; }
+    .book-tag { align-self: flex-start; display: inline-block; background: rgba(200,0,10,0.08); border: 1px solid var(--border); border-radius: 100px; padding: 3px 10px; font-size: 11px; color: var(--r-light); margin-bottom: 10px; }
+    .book-title { font-size: 13.5px; font-weight: 600; color: var(--text-strong); margin-bottom: 5px; line-height: 1.4; flex: 1; overflow-wrap: anywhere; }
     .book-author { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .book-desc { font-size: 12px; color: var(--muted2); line-height: 1.55; margin-bottom: 10px; }
-    .book-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border2); display: flex; align-items: center; justify-content: space-between; }
-    .book-footer span { font-size: 11px; color: var(--muted2); }
+    .book-desc { font-size: 12px; color: var(--muted2); line-height: 1.55; margin-bottom: 8px; }
+    .book-meta { font-size: 11.5px; color: var(--muted2); margin-bottom: 10px; }
+    .book-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border2); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .book-footer > span { font-size: 11px; color: var(--muted2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .book-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .book-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--r-light); text-decoration: none; transition: opacity .2s; }
     .book-link:hover { opacity: .75; }
     .empty-section { background: var(--bg2); border: 1px dashed var(--border2); border-radius: 12px; padding: 2rem; text-align: center; color: var(--muted2); font-size: 13.5px; }
@@ -121,18 +150,25 @@
     .footer-links a:hover { color: var(--r-light); }
     .footer-copy { font-size: 12px; color: var(--muted2); }
 
-    .ter-card { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 1.25rem; transition: all .25s; display: flex; flex-direction: column; gap: 8px; }
+    .ter-card { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; padding: 1.25rem; transition: all .25s; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .ter-card:hover { border-color: var(--border); background: rgba(200,0,10,0.04); transform: translateY(-2px); }
     .ter-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .ter-tag { display: inline-block; background: rgba(200,0,10,0.08); border: 1px solid var(--border); border-radius: 100px; padding: 3px 10px; font-size: 11px; color: var(--r-light); white-space: nowrap; }
-    .ter-title { font-size: 14px; font-weight: 600; color: var(--text-strong); line-height: 1.4; }
+    .ter-title { font-size: 14px; font-weight: 600; color: var(--text-strong); line-height: 1.4; overflow-wrap: anywhere; }
     .ter-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .ter-meta span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
     .ter-meta i { font-size: 14px; color: var(--r-light); }
     .ter-resume { font-size: 12.5px; color: var(--muted2); line-height: 1.6; }
-    .ter-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border2); display: flex; align-items: center; justify-content: space-between; }
+    .ter-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border2); display: flex; align-items: center; justify-content: flex-start; gap: 14px; }
     .ter-dl { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--r-light); text-decoration: none; transition: opacity .2s; }
     .ter-dl:hover { opacity: .75; }
+    @media (max-width: 900px) {
+      nav { height: auto; flex-wrap: wrap; padding: 8px 1rem; row-gap: 6px; }
+      .logo { margin-inline-end: auto; }
+      .nav-links { order: 3; flex: 1 1 100%; overflow-x: auto; justify-content: flex-start; min-width: 0; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .dropdown-menu { display: none !important; }
+    }
     @media (max-width: 700px) {
       .layout { grid-template-columns: 1fr; }
       .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border2); display: flex; gap: 6px; flex-wrap: wrap; padding: 1rem; }
@@ -205,7 +241,23 @@
     <a href="#ter" style="margin-top:12px;border-top:1px solid var(--hairline);padding-top:12px"><div class="left"><i class="ti ti-file-certificate" aria-hidden="true"></i> <span data-i18n="biblio.sTer">TER</span></div><span class="count-badge" id="count-ter">0</span></a>
   </aside>
 
-  <main class="main" id="mainContent"></main>
+  <main class="main">
+    <div class="drive-banner">
+      <div class="drive-banner-icon"><i class="ti ti-brand-google-drive" aria-hidden="true"></i></div>
+      <div class="drive-banner-text">
+        <strong data-i18n="biblio.driveTitle">Ressources chargées depuis Google Drive</strong>
+        <span data-i18n="biblio.driveSub">Ajoutez un fichier dans le dossier Drive : il apparaît ici automatiquement.</span>
+        <span class="sync-status" id="syncStatus" role="status" aria-live="polite"></span>
+      </div>
+      <a class="drive-btn" id="driveLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <i class="ti ti-external-link" aria-hidden="true"></i><span data-i18n="biblio.openDrive">Ouvrir le Drive</span>
+      </a>
+      <button type="button" class="drive-btn" id="refreshBtn">
+        <i class="ti ti-refresh" aria-hidden="true"></i><span data-i18n="biblio.refresh">Actualiser</span>
+      </button>
+    </div>
+    <div id="mainContent"></div>
+  </main>
 </div>
 
 <footer>
@@ -221,172 +273,357 @@
   <p class="footer-copy"><span data-i18n="footer.copyshort">© 2025 Club EFP · Empreinte des Futurs Psychologues</span></p>
 </footer>
 
-<!-- CHARGER LES RESSOURCES DEPUIS ressources.js -->
-<script src="ressources.js"></script>
-
 <script>
-  // ─── CONFIG DES SECTIONS (titres/sous-titres traduits via le dictionnaire) ───
-  function getSections() {
-    const t = window.efpT || (k => k);
-    return [
-      { id: "neuro",    titre: t("biblio.sNeuro"),    sous: t("biblio.secNeuroSous"),    icon: "ti-brain" },
-      { id: "clinique", titre: t("biblio.secCliniqueTitre"), sous: t("biblio.secCliniqueSous"), icon: "ti-stethoscope" },
-      { id: "dev",      titre: t("nav.dev"),          sous: t("biblio.secDevSous"),      icon: "ti-baby-carriage" },
-      { id: "travail",  titre: t("nav.travail"),      sous: t("biblio.secTravailSous"),  icon: "ti-briefcase" },
-      { id: "cognitive",titre: t("nav.cognitive"),    sous: t("biblio.secCognitiveSous"),icon: "ti-bulb" },
-    ];
+// ════════════════════════════════════════════════════════════
+//  ⚙️  CONFIGURATION
+//  DRIVE_API_URL    : URL de l'application Web Google Apps Script (se termine par /exec)
+//  DRIVE_FOLDER_URL : (facultatif) lien du dossier Drive, pour le bouton « Ouvrir le Drive »
+// ════════════════════════════════════════════════════════════
+const DRIVE_API_URL    = "https://drive.google.com/drive/folders/1GjQbhc7e2IwFWsudPP17r2sUIAirerNz";
+const DRIVE_FOLDER_URL = "";
+const AUTO_REFRESH_MS  = 180000;   // le site revérifie le Drive toutes les 3 minutes
+
+// Les sous-dossiers du Drive sont reliés aux spécialités d'après leur NOM
+// (accents et majuscules ignorés) : neuro… / clinique ou psychopatho… / dev… /
+// travail… / cognit… / TER…
+const SPEC_RULES = [
+  { id: 'neuro',     test: n => n.includes('neuro') },
+  { id: 'clinique',  test: n => n.includes('clinique') || n.includes('psychopatho') },
+  { id: 'dev',       test: n => n.includes('dev') },
+  { id: 'travail',   test: n => n.includes('travail') || n.includes('organis') },
+  { id: 'cognitive', test: n => n.includes('cognit') },
+  { id: 'ter',       test: n => /(^|[^a-z])ter([^a-z]|$)/.test(n) }
+];
+
+const EXTRA = {
+  fr: {
+    "biblio.driveTitle": "Ressources chargées depuis Google Drive",
+    "biblio.driveSub": "Ajoutez un fichier dans le dossier Drive : il apparaît ici automatiquement.",
+    "biblio.openDrive": "Ouvrir le Drive",
+    "biblio.refresh": "Actualiser",
+    "biblio.loading": "Chargement de la bibliothèque…",
+    "biblio.updatedAt": "Dernière mise à jour : {time}",
+    "biblio.auto": "actualisation automatique",
+    "biblio.updateFailed": "Mise à jour impossible pour le moment : affichage des dernières données connues.",
+    "biblio.errTitle": "Impossible de charger la bibliothèque",
+    "biblio.retry": "Réessayer",
+    "biblio.err.config": "L'adresse de l'application Google Apps Script n'est pas renseignée dans le code de la page.",
+    "biblio.err.html": "Google a renvoyé une page web au lieu des données. Dans le déploiement du script, « Qui a accès » doit être « Tout le monde ».",
+    "biblio.err.server": "Le script Google a signalé une erreur : {detail}",
+    "biblio.err.network": "Connexion impossible ({detail}). Vérifiez votre connexion internet.",
+    "biblio.kb": "Ko", "biblio.mb": "Mo"
+  },
+  en: {
+    "biblio.driveTitle": "Resources loaded from Google Drive",
+    "biblio.driveSub": "Add a file to the Drive folder: it appears here automatically.",
+    "biblio.openDrive": "Open the Drive",
+    "biblio.refresh": "Refresh",
+    "biblio.loading": "Loading the library…",
+    "biblio.updatedAt": "Last updated: {time}",
+    "biblio.auto": "auto-refresh",
+    "biblio.updateFailed": "Update not possible right now: showing the latest known data.",
+    "biblio.errTitle": "Unable to load the library",
+    "biblio.retry": "Try again",
+    "biblio.err.config": "The Google Apps Script address is not set in the page code.",
+    "biblio.err.html": "Google returned a web page instead of data. In the script deployment, \"Who has access\" must be \"Anyone\".",
+    "biblio.err.server": "The Google script reported an error: {detail}",
+    "biblio.err.network": "Connection failed ({detail}). Check your internet connection.",
+    "biblio.kb": "KB", "biblio.mb": "MB"
+  },
+  ar: {
+    "biblio.driveTitle": "الموارد محمّلة من Google Drive",
+    "biblio.driveSub": "أضف ملفًا إلى مجلد Drive: يظهر هنا تلقائيًا.",
+    "biblio.openDrive": "فتح Drive",
+    "biblio.refresh": "تحديث",
+    "biblio.loading": "جارٍ تحميل المكتبة…",
+    "biblio.updatedAt": "آخر تحديث: {time}",
+    "biblio.auto": "تحديث تلقائي",
+    "biblio.updateFailed": "تعذّر التحديث حاليًا: يتم عرض آخر البيانات المعروفة.",
+    "biblio.errTitle": "تعذّر تحميل المكتبة",
+    "biblio.retry": "إعادة المحاولة",
+    "biblio.err.config": "لم يتم إدخال عنوان تطبيق Google Apps Script في كود الصفحة.",
+    "biblio.err.html": "أرجعت Google صفحة ويب بدل البيانات. في نشر السكربت، يجب أن يكون «من لديه حق الوصول» هو «أي شخص».",
+    "biblio.err.server": "أبلغ سكربت Google عن خطأ: {detail}",
+    "biblio.err.network": "تعذّر الاتصال ({detail}). تحقّق من اتصالك بالإنترنت.",
+    "biblio.kb": "ك.ب", "biblio.mb": "م.ب"
   }
+};
+// Exécuté AVANT theme-lang.js (qui traduit la page) : les clés sont prêtes à temps.
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.EFP_I18N) Object.keys(EXTRA).forEach(l => Object.assign(window.EFP_I18N[l] = window.EFP_I18N[l] || {}, EXTRA[l]));
+  init();
+});
+function t(key) { return window.efpT ? window.efpT(key) : (EXTRA.fr[key] || key); }
+function curLang() { return document.documentElement.getAttribute('lang') || 'fr'; }
+const $ = id => document.getElementById(id);
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function safeUrl(u) { try { const x = new URL(String(u).trim()); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (e) { return ''; } }
+function norm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
-  // ─── CONSTRUCTION DE LA PAGE ───
-  function buildPage() {
-    const t = window.efpT || (k => k);
-    const tf = window.efpTField || (f => f);
-    const main = document.getElementById('mainContent');
-    main.innerHTML = '';
-    let total = 0;
+// ════════════════════════════════════════════════════════════
+//  LECTURE DES DONNÉES DU DRIVE
+// ════════════════════════════════════════════════════════════
+function specOf(folderName) { const n = norm(folderName); const r = SPEC_RULES.find(x => x.test(n)); return r ? r.id : null; }
 
-    getSections().forEach(sec => {
-      const livres = RESSOURCES.filter(r => r.specialite === sec.id);
-      const count = livres.length;
-      total += count;
+// Description Drive (facultative) : lignes « Auteur: … », « Type: … », « Description: … », « Année: … »
+function parseDesc(d) {
+  const out = {}, free = [];
+  String(d || '').split(/\r?\n/).forEach(line => {
+    const m = line.match(/^\s*(auteur|author|type|tag|description|resume|résumé|annee|année|year)\s*[:：]\s*(.*)$/i);
+    if (m) out[norm(m[1])] = m[2].trim(); else if (line.trim()) free.push(line.trim());
+  });
+  if (!out.description && !out.resume && free.length) out.description = free.join(' ');
+  return out;
+}
+function typeLabel(mime, name) {
+  const m = String(mime || '');
+  if (m === 'application/pdf') return 'PDF';
+  if (/wordprocessing|msword/.test(m)) return 'Word';
+  if (/presentation|powerpoint/.test(m)) return 'PowerPoint';
+  if (/spreadsheet|excel/.test(m)) return 'Excel';
+  if (m === 'application/vnd.google-apps.document') return 'Google Doc';
+  if (m === 'application/vnd.google-apps.presentation') return 'Google Slides';
+  if (m === 'application/vnd.google-apps.spreadsheet') return 'Google Sheets';
+  if (/epub/.test(m)) return 'EPUB';
+  if (/^image\//.test(m)) return 'Image';
+  if (/^video\//.test(m)) return 'Vidéo';
+  if (/^audio\//.test(m)) return 'Audio';
+  const ext = (String(name).match(/\.([A-Za-z0-9]{1,5})$/) || [])[1];
+  return ext ? ext.toUpperCase() : 'Fichier';
+}
+function fileItem(f, spec) {
+  const d = parseDesc(f.desc);
+  let title = String(f.name || '').replace(/\.[A-Za-z0-9]{1,5}$/, '');
+  if (!/\s/.test(title)) { title = title.replace(/_+/g, ' '); if ((title.match(/-/g) || []).length >= 2) title = title.replace(/-+/g, ' '); title = title.trim(); }
+  const sub = String(f.sub || '').split(' / ').pop();
+  const native = String(f.mime || '').indexOf('application/vnd.google-apps') === 0;
+  const typ = typeLabel(f.mime, f.name);
+  return {
+    spec, id: f.id, title,
+    author: d.auteur || d.author || '',
+    desc: d.description || d.resume || d['résumé'] || '',
+    tag: d.type || d.tag || sub || typ,
+    year: d.annee || d['année'] || d.year || String(new Date(f.modified).getFullYear() || ''),
+    typ, size: Number(f.size) || 0,
+    url: safeUrl(f.url),
+    dl: native ? '' : 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(f.id)
+  };
+}
+function parseDriveData(data) {
+  const items = [];
+  (data.folders || []).forEach(fo => {
+    const spec = specOf(fo.name);
+    if (!spec) return;
+    (fo.files || []).forEach(f => items.push(fileItem(f, spec)));
+  });
+  items.sort((a, b) => a.title.localeCompare(b.title, 'fr', { numeric: true, sensitivity: 'base' }));
+  return items;
+}
+function fmtSize(n) {
+  if (!n) return '';
+  const mb = n / 1048576;
+  const nf = new Intl.NumberFormat(curLang() === 'ar' ? 'ar-TN' : curLang(), { maximumFractionDigits: 1 });
+  return mb >= 1 ? nf.format(mb) + ' ' + t('biblio.mb') : nf.format(Math.max(1, Math.round(n / 1024))) + ' ' + t('biblio.kb');
+}
 
-      // Mettre à jour badge sidebar
-      const badge = document.getElementById('count-' + sec.id);
-      if (badge) badge.textContent = count;
+// ════════════════════════════════════════════════════════════
+//  CHARGEMENT + MISE À JOUR AUTOMATIQUE
+// ════════════════════════════════════════════════════════════
+let ITEMS = [], LAST_RAW = '', LAST_SYNC = null, state = 'loading', lastErr = null, stale = false, busy = false, hashDone = false;
+const CACHE_KEY = 'efp-biblio-cache-v1';
 
-      // Construire les cartes
-      let cardsHTML = '';
-      if (count === 0) {
-        cardsHTML = `<div class="empty-section">${t('biblio.emptySection')}</div>`;
-      } else {
-        livres.forEach(l => {
-          const lienHTML = l.lien
-            ? `<a href="${l.lien}" target="_blank" class="book-link"><i class="ti ti-external-link" aria-hidden="true"></i> ${t('biblio.ouvrir')}</a>`
-            : `<span>—</span>`;
-          cardsHTML += `
-            <div class="book-card">
-              <div class="book-tag">${tf(l.tag)}</div>
-              <div class="book-title">${tf(l.titre)}</div>
-              <div class="book-author">${tf(l.auteur)}</div>
-              <div class="book-desc">${tf(l.description)}</div>
-              <div class="book-footer"><span>${sec.titre}</span>${lienHTML}</div>
-            </div>`;
-        });
-      }
+function bust(u) { return u + (u.indexOf('?') >= 0 ? '&' : '?') + '_=' + Date.now(); }
+async function fetchDrive() {
+  if (!DRIVE_API_URL || DRIVE_API_URL.indexOf('COLLE_ICI') >= 0) throw { code: 'config' };
+  let res;
+  try { res = await fetch(bust(DRIVE_API_URL), { cache: 'no-store' }); }
+  catch (e) { throw { code: 'network', detail: (e && e.message) || 'réseau' }; }
+  if (!res.ok) throw { code: 'network', detail: 'HTTP ' + res.status };
+  const txt = await res.text();
+  if (/^\s*</.test(txt)) throw { code: 'html' };
+  let data;
+  try { data = JSON.parse(txt); } catch (e) { throw { code: 'html' }; }
+  if (data && data.error) throw { code: 'server', detail: String(data.error) };
+  return txt;
+}
+function saveCache(raw) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), raw })); } catch (e) {} }
+function readCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; } }
 
-      const resWord = count !== 1 ? t('biblio.ressources') : t('biblio.ressource');
-      main.innerHTML += `
-        <div class="spec-section" id="${sec.id}">
-          <div class="spec-header">
-            <div class="spec-icon"><i class="ti ${sec.icon}" aria-hidden="true"></i></div>
-            <div>
-              <h2>${sec.titre}</h2>
-              <p>${sec.sous}</p>
-            </div>
-            <span class="spec-count">${count} ${resWord}</span>
-          </div>
-          <div class="books-grid">${cardsHTML}</div>
-        </div>`;
-    });
-
-    document.getElementById('totalCount').textContent = total;
+async function loadDrive(opts) {
+  opts = opts || {};
+  if (busy) return;
+  busy = true;
+  $('refreshBtn').classList.add('is-loading');
+  if (state !== 'ready' && !opts.silent) { state = 'loading'; lastErr = null; renderAll(); }
+  try {
+    const raw = await fetchDrive();
+    const wasReady = state === 'ready' && !stale;
+    const changed = raw !== LAST_RAW;
+    if (changed) { ITEMS = parseDriveData(JSON.parse(raw)); LAST_RAW = raw; saveCache(raw); }
+    LAST_SYNC = new Date(); stale = false; lastErr = null; state = 'ready';
+    if (changed || !wasReady) renderAll(); else renderStatus();
+  } catch (e) {
+    const err = (e && e.code) ? e : { code: 'network', detail: (e && e.message) || String(e) };
+    if (state === 'ready') { stale = true; renderStatus(); }
+    else { lastErr = err; state = 'error'; renderAll(); }
+  } finally {
+    busy = false;
+    $('refreshBtn').classList.remove('is-loading');
   }
+}
 
-  // ─── SECTION TER ───
-  function buildTER() {
-    const t = window.efpT || (k => k);
-    const tf = window.efpTField || (f => f);
-    const main = document.getElementById('mainContent');
-    const count = TER.length;
-    const badge = document.getElementById('count-ter');
-    if (badge) badge.textContent = count;
-    // Ajouter au total
-    const totalEl = document.getElementById('totalCount');
-    totalEl.textContent = parseInt(totalEl.textContent) + count;
-
-    let cardsHTML = '';
-    if (count === 0) {
-      cardsHTML = `<div class="empty-section">${t('biblio.terEmpty')}</div>`;
-    } else {
-      TER.forEach(tr => {
-        const dlHTML = tr.fichier
-          ? `<a href="${tr.fichier}" download class="ter-dl"><i class="ti ti-download" aria-hidden="true"></i> ${t('biblio.telecharger')}</a>`
-          : `<span style="font-size:12px;color:var(--muted2)">${t('biblio.pdfBientot')}</span>`;
-        cardsHTML += `
-          <div class="ter-card">
-            <div class="ter-card-top">
-              <div class="ter-title">${tf(tr.titre)}</div>
-              <div class="ter-tag">${tf(tr.annee)}</div>
-            </div>
-            <div class="ter-meta">
-              <span><i class="ti ti-user" aria-hidden="true"></i> ${tf(tr.auteur)}</span>
-              <span><i class="ti ti-tag" aria-hidden="true"></i> ${tf(tr.specialite)}</span>
-            </div>
-            <div class="ter-resume">${tf(tr.resume)}</div>
-            <div class="ter-footer">${dlHTML}</div>
-          </div>`;
-      });
-    }
-
-    const travWord = count !== 1 ? t('biblio.travaux') : t('biblio.travail');
-    main.innerHTML += `
-      <div class="spec-section" id="ter">
+// ════════════════════════════════════════════════════════════
+//  AFFICHAGE
+// ════════════════════════════════════════════════════════════
+function getSections() {
+  return [
+    { id: "neuro",     titre: t("biblio.sNeuro"),           sous: t("biblio.secNeuroSous"),     icon: "ti-brain" },
+    { id: "clinique",  titre: t("biblio.secCliniqueTitre"), sous: t("biblio.secCliniqueSous"),  icon: "ti-stethoscope" },
+    { id: "dev",       titre: t("nav.dev"),                 sous: t("biblio.secDevSous"),       icon: "ti-baby-carriage" },
+    { id: "travail",   titre: t("nav.travail"),             sous: t("biblio.secTravailSous"),   icon: "ti-briefcase" },
+    { id: "cognitive", titre: t("nav.cognitive"),           sous: t("biblio.secCognitiveSous"), icon: "ti-bulb" }
+  ];
+}
+function fmtTime(d) {
+  try { return d.toLocaleTimeString(curLang() === 'ar' ? 'ar-TN' : curLang(), { hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return d.toTimeString().slice(0, 5); }
+}
+function renderStatus() {
+  const el = $('syncStatus');
+  if (!LAST_SYNC) { el.textContent = ''; el.classList.remove('warn'); return; }
+  const when = t('biblio.updatedAt').replace('{time}', fmtTime(LAST_SYNC));
+  el.textContent = stale ? t('biblio.updateFailed') + ' ' + when : when + ' · ' + t('biblio.auto');
+  el.classList.toggle('warn', stale);
+}
+function setCounts(counts, total) {
+  ['neuro', 'clinique', 'dev', 'travail', 'cognitive', 'ter'].forEach(id => { const b = $('count-' + id); if (b) b.textContent = counts[id] || 0; });
+  $('totalCount').textContent = total;
+}
+function bookCard(it, secTitle) {
+  const meta = [it.typ, fmtSize(it.size)].filter(Boolean).join(' · ');
+  const open = it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="book-link"><i class="ti ti-external-link" aria-hidden="true"></i> ${esc(t('biblio.ouvrir'))}</a>` : '';
+  const dl = it.dl ? `<a href="${esc(it.dl)}" target="_blank" rel="noopener noreferrer" class="book-link" aria-label="${esc(t('biblio.telecharger'))}" title="${esc(t('biblio.telecharger'))}"><i class="ti ti-download" aria-hidden="true"></i></a>` : '';
+  return `<div class="book-card">
+      <div class="book-tag">${esc(it.tag)}</div>
+      <div class="book-title">${esc(it.title)}</div>
+      ${it.author ? `<div class="book-author">${esc(it.author)}</div>` : ''}
+      ${it.desc ? `<div class="book-desc">${esc(it.desc)}</div>` : ''}
+      <div class="book-meta">${esc(meta)}</div>
+      <div class="book-footer"><span>${esc(secTitle)}</span><div class="book-actions">${open}${dl}</div></div>
+    </div>`;
+}
+function terCard(it) {
+  const open = it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="ter-dl"><i class="ti ti-external-link" aria-hidden="true"></i> ${esc(t('biblio.ouvrir'))}</a>` : '';
+  const dl = it.dl ? `<a href="${esc(it.dl)}" target="_blank" rel="noopener noreferrer" class="ter-dl"><i class="ti ti-download" aria-hidden="true"></i> ${esc(t('biblio.telecharger'))}</a>` : '';
+  return `<div class="ter-card">
+      <div class="ter-card-top"><div class="ter-title">${esc(it.title)}</div><div class="ter-tag">${esc(it.year)}</div></div>
+      <div class="ter-meta">${it.author ? `<span><i class="ti ti-user" aria-hidden="true"></i> ${esc(it.author)}</span>` : ''}<span><i class="ti ti-file-text" aria-hidden="true"></i> ${esc(it.typ)}</span></div>
+      ${it.desc ? `<div class="ter-resume">${esc(it.desc)}</div>` : ''}
+      <div class="ter-footer">${open}${dl}</div>
+    </div>`;
+}
+function renderMain() {
+  const main = $('mainContent');
+  if (state === 'loading') {
+    main.innerHTML = '<div class="loading-state"><div class="spinner" aria-hidden="true"></div><p>' + esc(t('biblio.loading')) + '</p></div>';
+    return;
+  }
+  if (state === 'error' && lastErr) {
+    const msg = t('biblio.err.' + lastErr.code).replace('{detail}', lastErr.detail || '');
+    main.innerHTML = '<div class="error-state"><i class="ti ti-wifi-off big" aria-hidden="true"></i><h3>' + esc(t('biblio.errTitle')) + '</h3><p>' + esc(msg) + '</p>' +
+      '<button type="button" class="btn-retry" id="retryBtn"><i class="ti ti-refresh" aria-hidden="true"></i><span>' + esc(t('biblio.retry')) + '</span></button></div>';
+    $('retryBtn').addEventListener('click', () => loadDrive({ manual: true }));
+    return;
+  }
+  let html = '';
+  getSections().forEach(sec => {
+    const list = ITEMS.filter(i => i.spec === sec.id);
+    const word = list.length !== 1 ? t('biblio.ressources') : t('biblio.ressource');
+    html += `<div class="spec-section" id="${sec.id}">
         <div class="spec-header">
-          <div class="spec-icon"><i class="ti ti-file-certificate" aria-hidden="true"></i></div>
-          <div>
-            <h2>${t('biblio.terTitle')}</h2>
-            <p>${t('biblio.terSub')}</p>
-          </div>
-          <span class="spec-count">${count} ${travWord}</span>
+          <div class="spec-icon"><i class="ti ${sec.icon}" aria-hidden="true"></i></div>
+          <div><h2>${esc(sec.titre)}</h2><p>${esc(sec.sous)}</p></div>
+          <span class="spec-count">${list.length} ${esc(word)}</span>
         </div>
-        <div class="books-grid">${cardsHTML}</div>
+        <div class="books-grid">${list.length ? list.map(i => bookCard(i, sec.titre)).join('') : `<div class="empty-section">${esc(t('biblio.emptySection'))}</div>`}</div>
       </div>`;
-  }
-
-  function buildAll() {
-    buildPage();
-    buildTER();
-  }
-
-  buildAll();
-
-  // Reconstruire toute la page (titres traduits + libellés) quand la langue change
-  window.addEventListener('efp-lang-changed', buildAll);
-
-  // ─── RECHERCHE ───
-  function buildPages() {
-    const t = window.efpT || (k => k);
-    const tf = window.efpTField || (f => f);
-    return [
-      { t: t("nav.accueil"), s: t("nav.accueil"), url: "index.html", k: ["accueil"] },
-      { t: t("nav.apropos"), s: t("nav.apropos"), url: "a-propos.html", k: ["propos", "mission"] },
-      ...RESSOURCES.map(r => ({ t: tf(r.titre), s: t("footer.bibliotheque") + " — " + r.specialite, url: "#" + r.specialite, k: [tf(r.auteur).toLowerCase(), tf(r.tag).toLowerCase(), r.specialite] })),
-      { t: t("nav.stages"), s: t("nav.stages"), url: "stages.html", k: ["stage"] },
-      { t: t("nav.contact"), s: t("nav.contact"), url: "contact.html", k: ["contact"] },
-    ];
-  }
-  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  const inp = document.getElementById('si'), box = document.getElementById('sres');
-  inp.addEventListener('input', () => {
-    const q = norm(inp.value.trim());
-    if (!q) { box.style.display = 'none'; return; }
-    const pages = buildPages();
-    const hits = pages.filter(p => norm(p.t).includes(q) || p.k.some(k => norm(k).includes(q))).slice(0, 8);
-    const t = window.efpT || (k => k);
-    if (!hits.length) { box.innerHTML = `<div class="no-res">${t("search.noresults")}</div>`; box.style.display = 'block'; return; }
-    box.innerHTML = hits.map(h => `<div class="sitem" onclick="location.href='${h.url}'"><div class="sitem-t">${h.t}</div><div class="sitem-s">${h.s}</div></div>`).join('');
-    box.style.display = 'block';
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.srch-wrap')) box.style.display = 'none'; });
+  const ter = ITEMS.filter(i => i.spec === 'ter');
+  const tw = ter.length !== 1 ? t('biblio.travaux') : t('biblio.travail');
+  html += `<div class="spec-section" id="ter">
+      <div class="spec-header">
+        <div class="spec-icon"><i class="ti ti-file-certificate" aria-hidden="true"></i></div>
+        <div><h2>${esc(t('biblio.terTitle'))}</h2><p>${esc(t('biblio.terSub'))}</p></div>
+        <span class="spec-count">${ter.length} ${esc(tw)}</span>
+      </div>
+      <div class="books-grid">${ter.length ? ter.map(terCard).join('') : `<div class="empty-section">${esc(t('biblio.terEmpty'))}</div>`}</div>
+    </div>`;
+  main.innerHTML = html;
+}
+function renderAll() {
+  const counts = {};
+  if (state === 'ready') ITEMS.forEach(i => { counts[i.spec] = (counts[i.spec] || 0) + 1; });
+  setCounts(counts, state === 'ready' ? ITEMS.length : (state === 'error' ? '!' : '—'));
+  $('driveLink').hidden = !safeUrl(DRIVE_FOLDER_URL);
+  if (safeUrl(DRIVE_FOLDER_URL)) $('driveLink').href = safeUrl(DRIVE_FOLDER_URL);
+  renderMain();
+  renderStatus();
+  if (state === 'ready' && !hashDone) {          // les sections n'existent qu'après le chargement : on rejoue l'ancre (#neuro…)
+    hashDone = true;
+    const h = decodeURIComponent((location.hash || '').slice(1));
+    const target = h && $(h);
+    if (target) setTimeout(() => target.scrollIntoView(), 50);
+  }
+}
 
-  // Sidebar active au scroll
-  const sections = document.querySelectorAll('.spec-section');
-  const links = document.querySelectorAll('.sidebar a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
-    links.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + current); });
-  });
+// ════════════════════════════════════════════════════════════
+//  RECHERCHE
+// ════════════════════════════════════════════════════════════
+function buildPages() {
+  const nav = [
+    { t: t("nav.accueil"), s: t("nav.accueil"), url: "index.html", k: ["accueil"] },
+    { t: t("nav.apropos"), s: t("nav.apropos"), url: "a-propos.html", k: ["propos", "mission"] },
+    { t: t("nav.stages"), s: t("nav.stages"), url: "stages.html", k: ["stage"] },
+    { t: t("nav.contact"), s: t("nav.contact"), url: "contact.html", k: ["contact"] }
+  ];
+  const res = ITEMS.map(r => ({ t: r.title, s: t("footer.bibliotheque") + ' — ' + r.tag, url: '#' + r.spec, k: [r.author, r.tag, r.spec, r.desc] }));
+  return nav.concat(res);
+}
+const inp = $('si'), box = $('sres');
+inp.addEventListener('input', () => {
+  const q = norm(inp.value.trim());
+  if (!q) { box.style.display = 'none'; return; }
+  const hits = buildPages().filter(p => norm(p.t).includes(q) || p.k.some(k => norm(k).includes(q))).slice(0, 8);
+  if (!hits.length) { box.innerHTML = `<div class="no-res">${esc(t("search.noresults"))}</div>`; box.style.display = 'block'; return; }
+  box.innerHTML = hits.map(h => `<div class="sitem" data-url="${esc(h.url)}"><div class="sitem-t">${esc(h.t)}</div><div class="sitem-s">${esc(h.s)}</div></div>`).join('');
+  box.querySelectorAll('.sitem').forEach(el => el.addEventListener('click', () => { location.href = el.dataset.url; box.style.display = 'none'; }));
+  box.style.display = 'block';
+});
+document.addEventListener('click', e => { if (!e.target.closest('.srch-wrap')) box.style.display = 'none'; });
+
+// Sidebar : section active pendant le défilement
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('.spec-section').forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  document.querySelectorAll('.sidebar a').forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + current); });
+});
+
+// ════════════════════════════════════════════════════════════
+//  LANCEMENT
+// ════════════════════════════════════════════════════════════
+$('refreshBtn').addEventListener('click', () => loadDrive({ manual: true }));
+window.addEventListener('efp-lang-changed', renderAll);
+
+function init() {
+  // 1) affichage immédiat des dernières données connues (si déjà visité), 2) puis lecture du Drive
+  const c = readCache();
+  if (c && c.raw) { try { ITEMS = parseDriveData(JSON.parse(c.raw)); LAST_RAW = c.raw; LAST_SYNC = new Date(c.t); state = 'ready'; } catch (e) {} }
+  renderAll();
+  loadDrive({ silent: state === 'ready' });
+  setInterval(() => { if (!document.hidden) loadDrive({ silent: true }); }, AUTO_REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadDrive({ silent: true }); });
+  window.addEventListener('online', () => loadDrive({ silent: true }));
+}
 </script>
 </body>
 </html>
