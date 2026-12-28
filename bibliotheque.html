@@ -177,6 +177,10 @@
       .sidebar a { padding: 6px 12px; font-size: 12px; }
       .main { padding: 1.5rem; }
     }
+      footer { padding: 2.5rem 2rem; }
+    .footer-logo { font-size: 22px; margin-bottom: 8px; }
+    .footer-ar { font-size: 14px; color: var(--muted2); direction: rtl; margin-bottom: 16px; }
+    .footer-links { gap: 24px; margin-bottom: 16px; }
   </style>
 </head>
 <body>
@@ -229,6 +233,7 @@
 
 <footer>
   <div class="footer-logo">Club <span>EFP</span></div>
+  <p class="footer-ar">نادي علم النفس — إبن شرف</p>
   <div class="footer-links">
     <a href="index.html" data-i18n="nav.accueil">Accueil</a>
     <a href="a-propos.html" data-i18n="nav.apropos">À propos</a>
@@ -237,7 +242,7 @@
     <a href="evenements.html" data-i18n="nav.evenements">Événements</a>
     <a href="contact.html" data-i18n="nav.contact">Contact</a>
   </div>
-  <p class="footer-copy"><span data-i18n="footer.copyshort">© 2025 Club EFP · Empreinte des Futurs Psychologues</span></p>
+  <p class="footer-copy"><span data-i18n="footer.copy">© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés</span></p>
 </footer>
 
 <script>
@@ -252,6 +257,7 @@ const AUTO_REFRESH_MS  = 180000;   // le site revérifie le Drive toutes les 3 m
 
 const EXTRA = {
   fr: {
+    "footer.copy": "© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés",
     "biblio.sub": "Des livres et des articles sélectionnés pour les étudiants en psychologie.",
     "biblio.emptyAll": "Aucune ressource pour le moment.",
     "biblio.driveTitle": "Ressources chargées depuis Google Drive",
@@ -271,6 +277,7 @@ const EXTRA = {
     "biblio.kb": "Ko", "biblio.mb": "Mo"
   },
   en: {
+    "footer.copy": "© 2025 Club EFP · Empreinte des Futurs Psychologues · All rights reserved",
     "biblio.sub": "Books and articles selected for psychology students.",
     "biblio.emptyAll": "No resources yet.",
     "biblio.driveTitle": "Resources loaded from Google Drive",
@@ -290,6 +297,7 @@ const EXTRA = {
     "biblio.kb": "KB", "biblio.mb": "MB"
   },
   ar: {
+    "footer.copy": "© 2025 نادي EFP · بصمة علماء النفس المستقبليين · جميع الحقوق محفوظة",
     "biblio.sub": "كتب ومقالات مختارة لطلبة علم النفس.",
     "biblio.emptyAll": "لا توجد موارد حاليًا.",
     "biblio.driveTitle": "الموارد محمّلة من Google Drive",
