@@ -97,15 +97,6 @@
     .hero-count { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,0,10,0.08); border: 1px solid var(--border); border-radius: 100px; padding: 6px 16px; font-size: 13px; color: var(--accent); }
 
     .content { max-width: 960px; margin: 0 auto; padding: 3rem 2rem; }
-    .sec-title { font-family: 'Playfair Display', 'Cairo', serif; font-size: 22px; font-weight: 600; color: var(--head); margin-bottom: 1.5rem; }
-    .sec-title span { color: var(--accent); }
-
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; align-items: center; }
-    .filter-btn { padding: 7px 16px; border-radius: 100px; border: 1px solid var(--border2); background: transparent; color: var(--muted); font-family: 'Cairo', sans-serif; font-size: 13px; cursor: pointer; transition: all .2s; }
-    .filter-btn:hover { border-color: var(--border); color: var(--head); }
-    .filter-btn.on { background: rgba(200,0,10,0.12); border-color: var(--border); color: var(--accent); font-weight: 600; }
-    .filter-count { font-size: 12px; color: var(--muted2); margin-inline-start: auto; }
-
     .stages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
     .stage-card { background: var(--bg2); border: 1px solid var(--border2); border-radius: 14px; padding: 1.4rem; transition: all .25s; display: flex; flex-direction: column; min-width: 0; }
     .stage-card:hover { border-color: var(--border); background: rgba(200,0,10,0.04); transform: translateY(-2px); }
@@ -211,9 +202,6 @@
 </div>
 
 <div class="content">
-
-  <h2 class="sec-title" data-i18n-html="filter_t">Filtrer par <span>domaine</span></h2>
-  <div class="filters" id="filterBar"></div>
 
   <div id="mainZone">
     <div class="loading-state"><div class="spinner"></div><p data-i18n="loading">Chargement des lieux de stage…</p></div>
@@ -332,7 +320,6 @@ const I18N = {
     lib_neuro:'Neuropsychologie', lib_clinique:'Psychologie clinique', lib_dev:'Psychologie du développement', lib_travail:'Psychologie du travail', lib_cognitive:'Psychologie cognitive', lib_ter:'TER Étudiants',
     search:'Rechercher...', eyebrow:'Opportunités professionnelles', title:'Lieux de <em>stage</em>',
     sub:'Découvrez les structures partenaires pour effectuer votre stage en psychologie.', places:'lieux disponibles',
-    filter_t:'Filtrer par <span>domaine</span>', all:'Tous', result:'résultat', results:'résultats',
     loading:'Chargement des lieux de stage…', empty:'Aucun lieu de stage pour ce domaine.', empty_all:'Le tableau ne contient aucun lieu pour le moment.',
     err_t:'Impossible de charger les données', err_p:'Vérifiez que le Google Sheets est publié sur le web et que la page est ouverte depuis un site hébergé.', err_tech:'Détail technique :', retry:'Réessayer',
     propose_t:'Vous connaissez un lieu de stage ?', propose_p:'Si vous avez effectué un stage ou connaissez une structure qui accueille des étudiants en psychologie, partagez-la avec la communauté EFP.', propose_b:'Proposer un lieu',
@@ -344,7 +331,6 @@ const I18N = {
     lib_neuro:'Neuropsychology', lib_clinique:'Clinical psychology', lib_dev:'Developmental psychology', lib_travail:'Work psychology', lib_cognitive:'Cognitive psychology', lib_ter:'Student theses (TER)',
     search:'Search...', eyebrow:'Professional opportunities', title:'Internship <em>sites</em>',
     sub:'Discover partner organisations where you can do your psychology internship.', places:'places available',
-    filter_t:'Filter by <span>field</span>', all:'All', result:'result', results:'results',
     loading:'Loading internship sites…', empty:'No internship site for this field.', empty_all:'The spreadsheet contains no site yet.',
     err_t:'Unable to load the data', err_p:'Check that the Google Sheet is published to the web and that the page is opened from a hosted website.', err_tech:'Technical detail:', retry:'Try again',
     propose_t:'Do you know an internship site?', propose_p:'If you did an internship or know an organisation that welcomes psychology students, share it with the EFP community.', propose_b:'Suggest a place',
@@ -356,7 +342,6 @@ const I18N = {
     lib_neuro:'علم النفس العصبي', lib_clinique:'علم النفس العيادي', lib_dev:'علم نفس النمو', lib_travail:'علم نفس العمل', lib_cognitive:'علم النفس المعرفي', lib_ter:'بحوث الطلبة (TER)',
     search:'بحث...', eyebrow:'فرص مهنية', title:'أماكن <em>التدريب</em>',
     sub:'اكتشف المؤسسات الشريكة لإجراء تربصك في علم النفس.', places:'مكانًا متاحًا',
-    filter_t:'التصفية حسب <span>المجال</span>', all:'الكل', result:'نتيجة', results:'نتائج',
     loading:'جارٍ تحميل أماكن التدريب…', empty:'لا توجد أماكن تدريب في هذا المجال.', empty_all:'الجدول لا يحتوي على أي مكان حاليًا.',
     err_t:'تعذّر تحميل البيانات', err_p:'تأكد من أن Google Sheets منشور على الويب وأن الصفحة مفتوحة من موقع مستضاف.', err_tech:'تفاصيل تقنية:', retry:'إعادة المحاولة',
     propose_t:'هل تعرف مكانًا للتدريب؟', propose_p:'إذا قمت بتربص أو تعرف مؤسسة تستقبل طلبة علم النفس، شاركها مع مجتمع EFP.', propose_b:'اقتراح مكان',
@@ -368,7 +353,7 @@ const ICONS_AUTO = { clinique:'ti-building-hospital', scolaire:'ti-school', trav
 // ════════════════════════════════════════════════════════════
 //  ÉTAT, THÈME, LANGUE
 // ════════════════════════════════════════════════════════════
-let ALL_STAGES = [], CURRENT_CAT = 'tous', LAST_HASH = '', LAST_CHECK = null, LAST_ERR = null;
+let ALL_STAGES = [], LAST_HASH = '', LAST_CHECK = null, LAST_ERR = null;
 let LANG = 'fr', THEME = 'dark';
 
 function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -465,25 +450,11 @@ function renderAll() {
   document.getElementById('totalCount').textContent = ALL_STAGES.length;
   if (!LAST_CHECK && !ALL_STAGES.length) return;
   if (LAST_ERR && !ALL_STAGES.length) { showError(LAST_ERR); return; }
-  buildFilterBar();
   buildCards();
-}
-function buildFilterBar() {
-  const bar = document.getElementById('filterBar');
-  const seen = new Map();
-  ALL_STAGES.forEach(s => { if (!seen.has(s.categorie)) seen.set(s.categorie, s); });
-  if (CURRENT_CAT !== 'tous' && !seen.has(CURRENT_CAT)) CURRENT_CAT = 'tous';
-  let html = `<button class="filter-btn${CURRENT_CAT === 'tous' ? ' on' : ''}" data-cat="tous">${esc(t('all'))}</button>`;
-  seen.forEach((s, cat) => { html += `<button class="filter-btn${CURRENT_CAT === cat ? ' on' : ''}" data-cat="${esc(cat)}">${esc(catLabel(s))}</button>`; });
-  html += `<span class="filter-count" id="filterCount"></span>`;
-  bar.innerHTML = html;
-  bar.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => { CURRENT_CAT = b.dataset.cat; buildFilterBar(); buildCards(); }));
 }
 function buildCards() {
   const zone = document.getElementById('mainZone');
-  const liste = CURRENT_CAT === 'tous' ? ALL_STAGES : ALL_STAGES.filter(s => s.categorie === CURRENT_CAT);
-  const fc = document.getElementById('filterCount');
-  if (fc) fc.textContent = liste.length + ' ' + (liste.length === 1 ? t('result') : t('results'));
+  const liste = ALL_STAGES;
   if (!liste.length) {
     zone.innerHTML = `<div class="stages-grid"><div class="empty-grid">${esc(ALL_STAGES.length ? t('empty') : t('empty_all'))}</div></div>`;
     return;
@@ -509,7 +480,6 @@ function buildCards() {
     </div>`; }).join('')}</div>`;
 }
 function showError(msg) {
-  document.getElementById('filterBar').innerHTML = '';
   document.getElementById('mainZone').innerHTML = `
   <div class="error-state">
     <i class="ti ti-wifi-off" aria-hidden="true"></i>
