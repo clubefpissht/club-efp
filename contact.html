@@ -90,6 +90,41 @@
     .sitem-s { font-size: 11px; color: var(--r-light); margin-top: 2px; }
     .no-res { padding: 12px 14px; font-size: 13px; color: var(--muted); text-align: center; }
 
+     <!-- ─── NAVIGATION ─── -->
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Logo Club EFP" class="logo-img logo-dark" style="height:44px;width:auto"><img src="logo-noir.png" alt="Logo Club EFP" class="logo-img logo-light" style="height:44px;width:auto">
+      Club EFP
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+      <a href="a-propos.html" class="active" data-i18n="nav.apropos">À propos</a>
+      <a href="bibliotheque.html" data-i18n="nav.bibliotheque">Bibliothèque ▾</a>
+      <a href="stages.html" data-i18n="nav.stages">Lieux de stage</a>
+      <a href="evenements.html" data-i18n="nav.evenements">Événements</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    </div>
+
+    <div class="srch-wrap">
+      <div class="srch-box">
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input type="text" id="si" placeholder="Rechercher..." data-i18n-ph="search.placeholder" autocomplete="off" />
+      </div>
+      <div id="sres"></div>
+    </div>
+    <div class="ctrl-group">
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar">AR</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="theme.toggle" aria-label="Changer de thème" title="Changer de thème">
+        <i class="ti ti-sun" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+    
     /* HERO */
     .hero { padding: 64px 2rem 52px; text-align: center; border-bottom: 1px solid var(--border2); position: relative; overflow: hidden; }
     .hero::after { content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 600px; max-width: 100%; height: 300px; background: radial-gradient(ellipse, rgba(200,0,10,0.08), transparent 70%); pointer-events: none; }
