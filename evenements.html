@@ -180,6 +180,7 @@
         <div><h2 data-i18n="events.eventsTitle">Événements à venir</h2><p data-i18n="events.eventsSub">Les événements créés sur notre page Facebook</p></div>
       </div>
       <div class="fb-frame" id="fbEvents"></div>
+      <p class="fb-help" style="margin-top:1rem"><a id="fbEventsLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="events.allEvents">Voir tous nos événements sur Facebook</span> →</a></p>
     </section>
   </div>
   <p class="fb-help"><span data-i18n="events.help">Les publications ne s'affichent pas ? Ouvrez directement notre page Facebook.</span> <a id="fbOpen2" href="#" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="events.openShort">Ouvrir Facebook</span> →</a></p>
@@ -219,6 +220,7 @@ const EXTRA = {
     "events.eventsSub": "Les événements créés sur notre page Facebook",
     "events.help": "Les publications ne s'affichent pas ? Ouvrez directement notre page Facebook.",
     "events.openShort": "Ouvrir Facebook",
+    "events.allEvents": "Voir tous nos événements sur Facebook",
     "events.notConfigured": "Le lien de la page Facebook n'est pas encore renseigné."
   },
   en: {
@@ -232,6 +234,7 @@ const EXTRA = {
     "events.eventsSub": "Events created on our Facebook page",
     "events.help": "Posts not showing? Open our Facebook page directly.",
     "events.openShort": "Open Facebook",
+    "events.allEvents": "See all our events on Facebook",
     "events.notConfigured": "The Facebook page link has not been set yet."
   },
   ar: {
@@ -245,6 +248,7 @@ const EXTRA = {
     "events.eventsSub": "الفعاليات المنشأة على صفحتنا في فيسبوك",
     "events.help": "المنشورات لا تظهر؟ افتح صفحتنا على فيسبوك مباشرة.",
     "events.openShort": "فتح فيسبوك",
+    "events.allEvents": "عرض جميع فعالياتنا على فيسبوك",
     "events.notConfigured": "لم يتم إدخال رابط صفحة فيسبوك بعد."
   }
 };
@@ -276,17 +280,27 @@ function fbUrl() {
   const u = String(FB_PAGE_URL || '').trim();
   return /^https?:\/\/([a-z0-9-]+\.)?(facebook|fb)\.com\/\S+/i.test(u) ? u : '';
 }
+function fbLocale() {
+  return { fr: 'fr_FR', en: 'en_US', ar: 'ar_AR' }[curLang()] || 'fr_FR';
+}
+function fbEventsUrl() {
+  const u = fbUrl();
+  if (!u) return '';
+  return /profile\.php\?/i.test(u) ? u + '&sk=events' : u.split('?')[0].replace(/\/+$/, '') + '/events';
+}
 function fbSrc(tab, width, height) {
   return 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(fbUrl()) +
     '&tabs=' + tab + '&width=' + width + '&height=' + height +
-    '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
+    '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false' +
+    '&locale=' + fbLocale();
 }
 function renderFeed(boxId, tab, height) {
   const box = $(boxId);
   if (!fbUrl()) { box.innerHTML = '<div class="fb-msg">' + esc(t('events.notConfigured')) + '</div>'; return; }
   const width = Math.max(180, Math.min(500, Math.floor(box.clientWidth || 500)));
-  if (box.dataset.w === String(width) && box.querySelector('iframe')) return;      // déjà à la bonne taille
-  box.dataset.w = String(width);
+  const key = width + '-' + fbLocale();
+  if (box.dataset.k === key && box.querySelector('iframe')) return;      // déjà à jour (taille et langue)
+  box.dataset.k = key;
   box.innerHTML = '<iframe src="' + esc(fbSrc(tab, width, height)) + '" width="' + width + '" height="' + height + '" ' +
     'title="Facebook" style="border:none;overflow:hidden" scrolling="no" frameborder="0" loading="lazy" ' +
     'allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>';
@@ -296,6 +310,7 @@ function renderFeeds() {
   renderFeed('fbEvents', 'events', 560);
   const url = fbUrl();
   ['fbOpen', 'fbOpen2'].forEach(id => { const a = $(id); a.hidden = !url; if (url) a.href = url; });
+  const ev = $('fbEventsLink'); ev.hidden = !url; if (url) ev.href = fbEventsUrl();
 }
 
 // ════════════════════════════════════════════════════════════
