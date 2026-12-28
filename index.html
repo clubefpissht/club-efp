@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('efp-theme') || 'dark';
+        var l = localStorage.getItem('efp-lang') || 'fr';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('lang', l);
+        document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+      } catch (e) {}
+    })();
+  </script>
   <title>Club EFP — Accueil</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
@@ -133,38 +144,30 @@
     .theme-btn:hover { border-color: var(--r); color: var(--accent); }
     html[dir="rtl"] .eyebrow, html[dir="rtl"] .sec-label { letter-spacing: .03em; }
     body { transition: background .25s, color .25s; }
-    /* Thème clair : le logo (texte blanc) est recoloré à l'affichage par un filtre (blanc → gris foncé, rouge conservé).
-       Le fichier logo.png n'est pas modifié et il n'y a plus de fond noir. */
-    [data-theme="light"] .logo-img { filter: url(#efp-logo-light); }
     @media (max-width: 1100px) { .srch-wrap { display: none; } }
     @media (max-width: 900px) { nav { padding: 0 1rem; } .nav-links { overflow-x: auto; justify-content: flex-start; } .dropdown-menu { display: none !important; } }
+      .logo-dark-only { display: block; }
+    .logo-light-only { display: none; }
+    [data-theme="light"] .logo-dark-only { display: none; }
+    [data-theme="light"] .logo-light-only { display: block; }
+    @media (max-width: 900px) {
+      nav { height: auto; flex-wrap: wrap; padding: 8px 1rem; row-gap: 6px; }
+      .logo { margin-inline-end: auto; }
+      .nav-links { order: 3; flex: 1 1 100%; overflow-x: auto; justify-content: flex-start; min-width: 0; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+    }
   </style>
 </head>
 <body>
-<!-- Filtre de couleur du logo en thème clair : blanc → gris foncé, rouge conservé (logo.png n'est pas modifié) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <filter id="efp-logo-light" color-interpolation-filters="sRGB">
-    <feColorMatrix type="matrix" values="1 -0.45 -0.45 0 0   0 0.05 0.05 0 0   0 0.05 0.05 0 0   0 0 0 1 0"/>
-  </filter>
-</svg>
-
 
 <nav>
-  <a href="index.html" class="logo"><img class="logo-img" src="logo.png" alt="Logo Club EFP" style="height:44px;width:auto;display:block">Club EFP</a>
+  <a href="index.html" class="logo"><img class="logo-dark-only" src="logo.png" alt="Logo Club EFP" style="height:44px;width:auto"><img class="logo-light-only" src="logo-noir.png" alt="Logo Club EFP" style="height:44px;width:auto">Club EFP</a>
   <div class="nav-links">
     <a href="index.html" class="active" data-i18n="nav_home">Accueil</a>
     <a href="a-propos.html" data-i18n="nav_about">À propos</a>
-    <div class="dropdown">
-      <a href="bibliotheque.html"><span data-i18n="nav_library">Bibliothèque</span> ▾</a>
-      <div class="dropdown-menu">
-        <a href="bibliotheque.html#neuro" data-i18n="lib_neuro">Neuropsychologie</a>
-        <a href="bibliotheque.html#clinique" data-i18n="lib_clinique">Psychologie clinique</a>
-        <a href="bibliotheque.html#dev" data-i18n="lib_dev">Psychologie du développement</a>
-        <a href="bibliotheque.html#travail" data-i18n="lib_travail">Psychologie du travail</a>
-        <a href="bibliotheque.html#cognitive" data-i18n="lib_cognitive">Psychologie cognitive</a>
-      </div>
-    </div>
+    <a href="bibliotheque.html" data-i18n="nav_library">Bibliothèque</a>
     <a href="stages.html" data-i18n="nav_stages">Lieux de stage</a>
+    <a href="evenements.html" data-i18n="nav_events">Événements</a>
     <a href="contact.html" data-i18n="nav_contact">Contact</a>
   </div>
   <div class="nav-tools">
@@ -187,7 +190,7 @@
 <section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-line"></div>
-  <img class="logo-img" src="logo.png" alt="Logo Club EFP" style="width:170px;height:auto;display:block;margin:0 auto 18px"><p class="eyebrow" data-i18n="eyebrow">Club universitaire · Psychologie</p>
+  <img class="logo-dark-only" src="logo.png" alt="Logo Club EFP" style="width:170px;height:auto;margin:0 auto 18px"><img class="logo-light-only" src="logo-noir.png" alt="Logo Club EFP" style="width:170px;height:auto;margin:0 auto 18px"><p class="eyebrow" data-i18n="eyebrow">Club universitaire · Psychologie</p>
   <h1 data-i18n-html="h1">Bienvenue au<br><em>Club EFP</em></h1>
   <p class="hero-ar">نادي علم النفس — إبن شرف</p>
   <p class="hero-sub" data-i18n="hero_sub">Empreinte des Futurs Psychologues — un espace d'apprentissage, d'échange et de développement pour les étudiants en psychologie.</p>
@@ -274,16 +277,17 @@
     <a href="a-propos.html" data-i18n="nav_about">À propos</a>
     <a href="bibliotheque.html" data-i18n="nav_library">Bibliothèque</a>
     <a href="stages.html" data-i18n="nav_stages">Lieux de stage</a>
+    <a href="evenements.html" data-i18n="nav_events">Événements</a>
     <a href="contact.html" data-i18n="nav_contact">Contact</a>
   </div>
   <p class="footer-copy" data-i18n="copy">© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés</p>
 </footer>
 
-<script src="ressources.js"></script>
 <script>
   // ── Traductions, thème et langue ──
   const I18N = {
     fr: {
+    nav_events:'Événements',
       nav_home:'Accueil', nav_about:'À propos', nav_library:'Bibliothèque', nav_stages:'Lieux de stage', nav_contact:'Contact',
       lib_neuro:'Neuropsychologie', lib_clinique:'Psychologie clinique', lib_dev:'Psychologie du développement', lib_travail:'Psychologie du travail', lib_cognitive:'Psychologie cognitive', lib_ter:'TER Étudiants',
       search:'Rechercher...', no_res:'Aucun résultat',
@@ -302,6 +306,7 @@
       copy:'© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés'
     },
     en: {
+    nav_events:'Events',
       nav_home:'Home', nav_about:'About', nav_library:'Library', nav_stages:'Internship sites', nav_contact:'Contact',
       lib_neuro:'Neuropsychology', lib_clinique:'Clinical psychology', lib_dev:'Developmental psychology', lib_travail:'Work psychology', lib_cognitive:'Cognitive psychology', lib_ter:'Student theses (TER)',
       search:'Search...', no_res:'No results',
@@ -320,6 +325,7 @@
       copy:'© 2025 Club EFP · Empreinte des Futurs Psychologues · All rights reserved'
     },
     ar: {
+    nav_events:'الفعاليات',
       nav_home:'الرئيسية', nav_about:'من نحن', nav_library:'المكتبة', nav_stages:'أماكن التدريب', nav_contact:'اتصل بنا',
       lib_neuro:'علم النفس العصبي', lib_clinique:'علم النفس العيادي', lib_dev:'علم نفس النمو', lib_travail:'علم نفس العمل', lib_cognitive:'علم النفس المعرفي', lib_ter:'بحوث الطلبة (TER)',
       search:'بحث...', no_res:'لا توجد نتائج',
@@ -348,7 +354,7 @@
     THEME = th === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', THEME);
     document.getElementById('themeIcon').className = 'ti ' + (THEME === 'dark' ? 'ti-sun' : 'ti-moon');
-    store('efp_theme', THEME);
+    store('efp-theme', THEME);
   }
   function applyLang(lg) {
     LANG = I18N[lg] ? lg : 'fr';
@@ -358,7 +364,7 @@
     document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
     document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
     document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
-    store('efp_lang', LANG);
+    store('efp-lang', LANG);
   }
 
 
@@ -392,7 +398,7 @@
 
 
   // ── Barre de chiffres ──────────────────────────────────────────
-  //  Ressources    → nombre d'entrées de ressources.js
+  //  Ressources    → nombre de fichiers du Drive (comme la bibliothèque)
   //  Lieux de stage → nombre de lignes du Google Sheets (mis à jour tout seul)
   const SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vShif6u2AUpqZAXZnPLbQkoq0H1dw8-QTA2nsJXv_o6YjEDngGbvR6kvAoJq9E7wGBUKBJW7NPeJuaB/pub?gid=0&single=true&output=csv";
   function parseCSVRows(text) {
@@ -419,7 +425,19 @@
   return rows;
 }
   function setStat(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
-  setStat('stRes', (typeof RESSOURCES !== 'undefined' && Array.isArray(RESSOURCES)) ? RESSOURCES.length : '—');
+  const DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbwukHWA1iLHTAxZTT4z4V7Mi_t7lDSFUI5d6z0bIW-Hqjx4Daoxt4nfWd18xFJyqBKXFA/exec";
+  async function updateResStat() {
+    try {
+      const res = await fetch(DRIVE_API_URL + '?_=' + Date.now(), { cache: 'no-store' });
+      const d = JSON.parse(await res.text());
+      const ids = new Set();
+      (d.rootFiles || []).forEach(f => ids.add(f.id));
+      (d.folders || []).forEach(fo => (fo.files || []).forEach(f => ids.add(f.id)));
+      setStat('stRes', ids.size);
+    } catch (e) {}
+  }
+  updateResStat();
+  setInterval(() => { if (!document.hidden) updateResStat(); }, 180000);
 
   async function updateStagesStat() {
     const url = SHEETS_CSV_URL + '&t=' + Date.now();
@@ -443,8 +461,8 @@
   // ── Démarrage : thème et langue mémorisés d'une visite à l'autre ──
   document.getElementById('themeBtn').addEventListener('click', () => applyTheme(THEME === 'dark' ? 'light' : 'dark'));
   document.querySelectorAll('#langSeg button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
-  applyTheme(recall('efp_theme') || 'dark');
-  applyLang(recall('efp_lang') || 'fr');
+  applyTheme(recall('efp-theme') || 'dark');
+  applyLang(recall('efp-lang') || 'fr');
 </script>
 </body>
 </html>
