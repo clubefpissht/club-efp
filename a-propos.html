@@ -420,6 +420,12 @@
     }
     .footer-links a:hover { color: var(--r-light); }
     .footer-copy { font-size: 12px; color: var(--muted2); }
+    @media (max-width: 900px) {
+  nav { height: auto; flex-wrap: wrap; padding: 8px 1rem; row-gap: 6px; }
+  .logo { margin-inline-end: auto; }
+  .nav-links { order: 3; flex: 1 1 100%; overflow-x: auto; justify-content: flex-start; min-width: 0; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+}
   </style>
 </head>
 <body>
@@ -434,7 +440,7 @@
     <div class="nav-links">
       <a href="index.html" data-i18n="nav.accueil">Accueil</a>
       <a href="a-propos.html" class="active" data-i18n="nav.apropos">À propos</a>
-      <a href="bibliotheque.html" data-i18n="nav.bibliotheque">Bibliothèque ▾</a>
+      <a href="bibliotheque.html" data-i18n="footer.bibliotheque">Bibliothèque</a>
       <a href="stages.html" data-i18n="nav.stages">Lieux de stage</a>
       <a href="evenements.html" data-i18n="nav.evenements">Événements</a>
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
@@ -544,18 +550,19 @@
   </main>
 
   <!-- ─── FOOTER ─── -->
-  <footer>
-    <div class="footer-logo">Club <span>EFP</span></div>
-    <p class="footer-ar">نادي علم النفس — إبن شرف</p>
-    <div class="footer-links">
-      <a href="index.html" data-i18n="nav.accueil">Accueil</a>
-      <a href="a-propos.html" data-i18n="nav.apropos">À propos</a>
-      <a href="bibliotheque.html" data-i18n="footer.bibliotheque">Bibliothèque</a>
-      <a href="stages.html" data-i18n="nav.stages">Lieux de stage</a>
-      <a href="contact.html" data-i18n="nav.contact">Contact</a>
-    </div>
-    <p class="footer-copy"><span data-i18n="footer.copy">© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés</span></p>
-  </footer>
+ <footer>
+  <div class="footer-logo">Club <span>EFP</span></div>
+  <p class="footer-ar">نادي علم النفس — إبن شرف</p>
+  <div class="footer-links">
+    <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+    <a href="a-propos.html" data-i18n="nav.apropos">À propos</a>
+    <a href="bibliotheque.html" data-i18n="footer.bibliotheque">Bibliothèque</a>
+    <a href="stages.html" data-i18n="nav.stages">Lieux de stage</a>
+    <a href="evenements.html" data-i18n="nav.evenements">Événements</a>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+  </div>
+  <p class="footer-copy"><span data-i18n="footer.copy">© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés</span></p>
+</footer>
 
   <!-- ─── RECHERCHE JS ─── -->
   <script>
