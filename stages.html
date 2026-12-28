@@ -170,6 +170,7 @@
     <a href="a-propos.html" data-i18n="nav_about">À propos</a>
     <a href="bibliotheque.html" data-i18n="nav_library">Bibliothèque</a>
     <a href="stages.html" class="active" data-i18n="nav_stages">Lieux de stage</a>
+    <a href="evenements.html" data-i18n="nav_events">Événements</a>
     <a href="contact.html" data-i18n="nav_contact">Contact</a>
   </div>
   <div class="nav-tools">
@@ -231,8 +232,9 @@
 // ════════════════════════════════════════════════════════════
 //  CONFIGURATION
 // ════════════════════════════════════════════════════════════
-const SHEETS_CSV_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vShif6u2AUpqZAXZnPLbQkoq0H1dw8-QTA2nsJXv_o6YjEDngGbvR6kvAoJq9E7wGBUKBJW7NPeJuaB/pub?gid=0&single=true&output=csv";
-const SHEETS_VIEW_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vShif6u2AUpqZAXZnPLbQkoq0H1dw8-QTA2nsJXv_o6YjEDngGbvR6kvAoJq9E7wGBUKBJW7NPeJuaB/pubhtml?gid=0&single=true";
+// ▼ Seule ligne à changer : collez ici le lien CSV publié de l'onglet « Site »
+const SHEETS_CSV_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRh7QzWTNreXGCYg6MNJkikVjFZJtrhhloMeEpdtf0wxgwHPXWS_4aqc4ekEdHgh_R7TgH93NF9ljmO/pub?gid=353910377&single=true&output=csv";
+const SHEETS_VIEW_URL = SHEETS_CSV_URL.replace('/pub?', '/pubhtml?').replace('&output=csv', '');   // calculé automatiquement
 const AUTO_REFRESH_SECONDS = 60;   // le site revérifie le Sheets toutes les 60 s
 
 // ── Noms des fichiers images (déjà présents sur ton GitHub) ──
@@ -294,7 +296,12 @@ function stagesFromRows(rows) {
     categorie: normKey(get(r, 'categorie')) || 'autre',
     categorieLabel: get(r, 'categorie'),
     ville: get(r, 'ville'), contact: get(r, 'contact'), duree: get(r, 'duree'), niveau: get(r, 'niveau')
-  })).filter(s => s.nom);
+  })).filter(s => s.nom).filter(sansDoublon(new Set()));
+}
+// Garde une seule fois chaque lieu (même nom et même ville, sans tenir compte des majuscules, accents, espaces et tirets)
+function sansDoublon(vus) {
+  const cle = x => String(x || '').toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
+  return s => { const k = cle(s.nom) + '|' + cle(s.ville); if (vus.has(k)) return false; vus.add(k); return true; };
 }
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
