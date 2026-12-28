@@ -90,40 +90,6 @@
     .sitem-s { font-size: 11px; color: var(--r-light); margin-top: 2px; }
     .no-res { padding: 12px 14px; font-size: 13px; color: var(--muted); text-align: center; }
 
-     <!-- ─── NAVIGATION ─── -->
-  <nav>
-    <a href="index.html" class="logo">
-      <img src="logo.png" alt="Logo Club EFP" class="logo-img logo-dark" style="height:44px;width:auto"><img src="logo-noir.png" alt="Logo Club EFP" class="logo-img logo-light" style="height:44px;width:auto">
-      Club EFP
-    </a>
-
-    <div class="nav-links">
-      <a href="index.html" data-i18n="nav.accueil">Accueil</a>
-      <a href="a-propos.html" class="active" data-i18n="nav.apropos">À propos</a>
-      <a href="bibliotheque.html" data-i18n="nav.bibliotheque">Bibliothèque ▾</a>
-      <a href="stages.html" data-i18n="nav.stages">Lieux de stage</a>
-      <a href="evenements.html" data-i18n="nav.evenements">Événements</a>
-      <a href="contact.html" data-i18n="nav.contact">Contact</a>
-    </div>
-
-    <div class="srch-wrap">
-      <div class="srch-box">
-        <i class="ti ti-search" aria-hidden="true"></i>
-        <input type="text" id="si" placeholder="Rechercher..." data-i18n-ph="search.placeholder" autocomplete="off" />
-      </div>
-      <div id="sres"></div>
-    </div>
-    <div class="ctrl-group">
-      <div class="lang-switch" id="langSwitch">
-        <button type="button" class="lang-btn" data-lang="fr">FR</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="ar">AR</button>
-      </div>
-      <button type="button" class="theme-toggle" id="themeToggle" data-i18n-aria="theme.toggle" aria-label="Changer de thème" title="Changer de thème">
-        <i class="ti ti-sun" aria-hidden="true"></i>
-      </button>
-    </div>
-  </nav>
     
     /* HERO */
     .hero { padding: 64px 2rem 52px; text-align: center; border-bottom: 1px solid var(--border2); position: relative; overflow: hidden; }
@@ -262,6 +228,7 @@
       </div>
     </div>
     <a href="stages.html" data-i18n="nav.stages">Lieux de stage</a>
+    <a href="evenements.html" data-i18n="nav.evenements">Événements</a>
     <a href="contact.html" class="active" aria-current="page" data-i18n="nav.contact">Contact</a>
   </div>
   <div class="srch-wrap">
@@ -453,6 +420,7 @@
     <a href="a-propos.html" data-i18n="nav.apropos">À propos</a>
     <a href="bibliotheque.html" data-i18n="footer.bibliotheque">Bibliothèque</a>
     <a href="stages.html" data-i18n="nav.stages">Lieux de stage</a>
+    <a href="evenements.html" data-i18n="nav.evenements">Événements</a>
     <a href="contact.html" data-i18n="nav.contact">Contact</a>
   </div>
   <p class="footer-copy"><span data-i18n="footer.copy">© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés</span></p>
@@ -471,7 +439,7 @@
      (theme-lang.js n'a donc pas besoin d'être modifié). */
   const EXTRA = {
     fr: {
-      "nav.open": "Ouvrir le menu", "nav.close": "Fermer le menu",
+      "nav.open": "Ouvrir le menu", "nav.evenements": "Événements", "nav.close": "Fermer le menu",
       "search.aria": "Rechercher sur le site",
       "contact.skip": "Aller au contenu",
       "contact.required": "Tous les champs sont obligatoires.",
@@ -495,7 +463,7 @@
       "contact.faqA4": "Utilisez le formulaire avec l'objet « Proposer une ressource », ou envoyez votre travail par email à clubefp.issht@gmail.com avec l'objet « Soumission TER ». Après vérification, il sera publié dans la bibliothèque."
     },
     en: {
-      "nav.open": "Open menu", "nav.close": "Close menu",
+      "nav.open": "Open menu", "nav.evenements": "Events", "nav.close": "Close menu",
       "search.aria": "Search the site",
       "contact.skip": "Skip to content",
       "contact.required": "All fields are required.",
@@ -520,7 +488,7 @@
       "contact.faqA4": "Use the form with the subject \"Suggest a resource\", or email your paper to clubefp.issht@gmail.com with the subject \"TER Submission\". After review, it will be published in the library."
     },
     ar: {
-      "nav.open": "فتح القائمة", "nav.close": "إغلاق القائمة",
+      "nav.open": "فتح القائمة", "nav.evenements": "الفعاليات", "nav.close": "إغلاق القائمة",
       "search.aria": "البحث في الموقع",
       "contact.skip": "تخطَّ إلى المحتوى",
       "contact.required": "جميع الحقول إلزامية.",
@@ -717,19 +685,7 @@
     updateToggleLabel();
   });
 
-    <!-- ─── FOOTER ─── -->
-  <footer>
-    <div class="footer-logo">Club <span>EFP</span></div>
-    <p class="footer-ar">نادي علم النفس — إبن شرف</p>
-    <div class="footer-links">
-      <a href="index.html" data-i18n="nav.accueil">Accueil</a>
-      <a href="a-propos.html" data-i18n="nav.apropos">À propos</a>
-      <a href="bibliotheque.html" data-i18n="footer.bibliotheque">Bibliothèque</a>
-      <a href="stages.html" data-i18n="nav.stages">Lieux de stage</a>
-      <a href="contact.html" data-i18n="nav.contact">Contact</a>
-    </div>
-    <p class="footer-copy"><span data-i18n="footer.copy">© 2025 Club EFP · Empreinte des Futurs Psychologues · Tous droits réservés</span></p>
-  </footer>
+
  
   /* ---------- Recherche ---------- */
   function buildPages() {
@@ -743,6 +699,7 @@
       { t: T("nav.cognitive"), s: T("footer.bibliotheque"), url: "bibliotheque.html#cognitive", k: ["cognitive", "cognition", "memoire"] },
       { t: T("nav.ter"), s: T("footer.bibliotheque"), url: "bibliotheque.html#ter", k: ["ter", "memoire", "etudiants"] },
       { t: T("nav.stages"), s: T("nav.stages"), url: "stages.html", k: ["stage", "lieu", "emploi"] },
+      { t: T("nav.evenements"), s: T("nav.evenements"), url: "evenements.html", k: ["evenement", "event", "actualite"] },
       { t: T("nav.contact"), s: T("nav.contact"), url: "contact.html", k: ["contact", "rejoindre", "inscription", "email"] }
     ];
   }
